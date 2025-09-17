@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  <title>PropVista - {{ pro.name }}</title>
+{% endblock %}
+
+{% block content %}
+<div class="=container" style="height:100px;"></div>
+<div class="container mt-5">
+
+  <!-- Property Info Card -->
+  <div class="card mb-4 mx-auto" style="max-width: 1000px;">
+    <div class="row g-0">
+      <div class="col-md-5">
+        {% if pro.images.first %}
+          <img src="{{ pro.images.first.image.url }}" class="img-fluid rounded-start" alt="Main Image" style="height: 100%; object-fit: cover;">
+        {% else %}
+          <img src="https://via.placeholder.com/500x350?text=No+Image" class="img-fluid rounded-start" alt="No Image">
+        {% endif %}
+      </div>
+      <div class="col-md-7">
+        <div class="card-body">
+          <h3 class="card-title">{{ pro.name }}</h3>
+          <p class="card-text">{{ pro.description }}</p>
+          <p class="card-text"><strong>₹{{ pro.price }}</strong></p>
+          <p class="card-text"><small class="text-muted">{{ pro.location }}</small></p>
+           <a class="btn btn-primary " href="{% url 'property:seller' pro.id %}" style="text-decoration:none;">Contact Seller</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Gallery -->
+  <h4 class="mt-4">Property Gallery</h4><br>
+  <div class="row">
+    {% for img in pro.images.all %}
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+      <div class="card shadow-sm">
+        <img src="{{ img.image.url }}" class="card-img-top" alt="Property Image" style="height: 200px; object-fit: cover;">
+      </div>
+    </div>
+    {% empty %}
+    <p>No additional images available for this property.</p>
+    {% endfor %}
+  </div>
+
+</div>
+
+{% endblock %}

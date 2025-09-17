@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  <title>PropVista - Inbox</title>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5  p-5">
+    <h3>Inbox</h3>
+    <table class="table table-bordered text-white">
+        <tr>
+            <th>Name</th>
+            <th>Sent at</th>
+            <th>Actions</th>
+        </tr>
+        {% for i in message %}
+        <tr>
+            <td>{{i.name}}</td>
+            <td>{{i.sent_at}}</td>
+            <td><a href="{% url 'property:message' i.id %}" class="btn btn-primary">View</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

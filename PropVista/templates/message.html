@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  <title>PropVista - Inbox</title>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5  p-5">
+    <h3>Inbox</h3>
+    <table class="table table-bordered text-white">
+
+        {% for i in message %}
+        <tr>
+          <th>Name</th>
+            <td>{{i.name}}</td>
+        </tr>
+       <tr>
+          <th>Email</th>
+            <td>{{i.email}}</td>
+        </tr>
+       <tr>
+          <th>Phone</th>
+            <td>{{i.phone}}</td>
+        </tr>
+       <tr>
+          <th>Message</th>
+            <td>{{i.message}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

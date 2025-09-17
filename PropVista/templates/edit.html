@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+  <title>PropVista - Add Property</title>
+{% endblock %}
+
+
+
+{% block content %}
+<div class="container my-5 p-4   rounded shadow-sm" style="max-width: 700px;">
+  <h2 class="text-center mb-4">Add New Property</h2>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="mb-4">
+      <h5 class="mb-3">Property Details</h5>
+      {{ form|crispy }}
+    </div>
+
+
+
+    <div class="text-center">
+      <button type="submit" class="btn btn-primary px-5">Save</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

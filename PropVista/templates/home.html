@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+  <title>PropVista-Real Estate Website-Home</title>
+{% endblock %}
+{% block content %}
+<section id="billboard" class="pt-5 mt-5">
+    <div class="container">
+      <div class="row flex-lg-row-reverse align-items-center">
+        <div class="col-lg-6">
+          <img src="{% static 'images/billboard.png' %}" class="d-block mx-lg-auto img-fluid" alt="Billboard" width="700"
+            height="500" loading="lazy">
+        </div>
+
+        <div class="col-lg-6">
+          <h1 class="text-capitalize lh-1 my-3">The smart choice for buying and selling homes.</h1>
+          <p class="lead">PropVista is a modern and user-friendly real estate platform designed to help users buy or sell properties with ease. Whether you're searching for your dream home, listing a property for sale, or exploring investment opportunities, PropVista connects buyers and sellers with verified listings. With detailed property insights, responsive design, and trustworthy agents, PropVista simplifies every step of the real estate journey.</p>
+          <div class="container">
+<h7>Alredy have an account?</h7>
+            <a class="btn btn-primary " href="{% url 'property:signin' %}" style="text-decoration:none;">Login</a><br><br>
+            <h7>Create new account</h7>
+            <a class="btn btn-primary  " href="{% url 'property:signup' %}" style="text-decoration:none;">Signup</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!--About us start  -->
+  <section id="about-us">
+    <div class="container">
+      <div class="row py-lg-5">
+
+        <h2 class="text-capitalize text-center m-0 py-lg-5">Why to choose us</h2>
+
+        <div class="text-center col-lg-4">
+          <img src="{% static 'images/search.png' %}" class="bd-placeholder-img rounded-circle" alt="Bootstrap Themes" width="140"
+            height="140" loading="lazy">
+          <h4 class="fw-normal mt-5 ">Easy to find</h4>
+          <p>Quickly locate your ideal property with our user-friendly search tools and filters. Whether you're looking by location, price, or property type, finding your next home has never been easier.</p>
+
+        </div>
+
+        <div class="text-center col-lg-4">
+          <img src="{% static 'images/price.png' %}" class="bd-placeholder-img rounded-circle" alt="Bootstrap Themes" width="140"
+            height="140" loading="lazy">
+          <h4 class="fw-normal mt-5">Affordable Prices</h4>
+          <p>Find quality homes that fit your budget without compromising on comfort or style. We offer a wide range of properties at competitive prices to help you make the most of your investment.</p>
+
+        </div>
+
+        <div class="text-center col-lg-4">
+          <img src="{% static 'images/time.png' %}" class="bd-placeholder-img rounded-circle" alt="Bootstrap Themes" width="140"
+            height="140" loading="lazy">
+          <h4 class="fw-normal mt-5 ">Quickly Process</h4>
+          <p>Experience a fast and hassle-free property search with our streamlined process. From browsing listings to finalizing your deal, we ensure everything moves swiftly and smoothly to save your time and effort.</p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
